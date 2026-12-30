@@ -139,7 +139,7 @@
   function dashboardBody() {
     return '<div class="segmented" role="group" aria-label="Shows"><button type="button" aria-pressed="true">' + glyph('check') + 'Web page</button>' +
       '<a href="#" role="button" aria-pressed="false" class="demo-dimbtn" aria-disabled="true">App</a>' +
-      '<a href="#" role="button" aria-pressed="false" class="demo-dimbtn" aria-disabled="true">Integration</a></div>' +
+      '<a href="#" role="button" aria-pressed="false" class="demo-dimbtn" aria-disabled="true">Cameras</a></div>' +
       '<form data-demo="dashboard">' + field('f-dashboard_url', 'Dashboard URL', state.url, ' inputmode="url" list="demo-samples"') +
       '<datalist id="demo-samples"><option value="http://home.sample/"><option value="http://shop.sample/"><option value="http://meeting.sample/"></datalist>' +
       '<p class="demo-aside"><span>Demo</span> Try home.sample, shop.sample or meeting.sample.</p>' +
