@@ -1,4 +1,4 @@
-/* Copied from the Muralis app (app/src/main/res/raw/admin.css at 5387780) so the demo is drawn exactly as the app is. Do not edit here: copy again. */
+/* Copied from the Muralis app (app/src/main/res/raw/admin.css at 4ac77f4) so the demo is drawn exactly as the app is. Do not edit here: copy again. */
 /*
 Material 3 on the app's own palette (decided 2026-09-23, from the drawings in
 media/drafts/material3/). The colours themselves come from admin_palettes.css, generated from
@@ -56,6 +56,7 @@ h2{font-size:16px;line-height:24px;font-weight:500;letter-spacing:.15px;margin:0
 /* ---- app bar ---- */
 header.appbar{display:flex;align-items:center;gap:8px;min-height:64px;margin:0 0 8px}
 header.appbar .titles{flex:1;min-width:0}
+header.appbar .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header.appbar .titlerow{display:flex;align-items:center;gap:4px;min-width:0}
 header.appbar .titlerow h1{overflow-wrap:anywhere;min-width:0}
 /* The chip: one glyph per row, monochrome, matching StatusIcon on the tablet glyph for glyph. */
@@ -278,6 +279,8 @@ html.js details.box>.body::before{content:attr(data-title);display:block;font-si
 @media (min-width:840px){
 .two{grid-template-columns:1fr 1fr}
 .two.album{grid-template-rows:min-content 1fr}
+/* The stats as wide as their lines, the log taking the rest (design review, 2026-10-30). */
+.two.stats{grid-template-columns:auto 1fr}
 #album-folders{grid-column:1;grid-row:1}#album-content{grid-column:2;grid-row:1/span 2}#album-held{grid-column:1;grid-row:2}
 }
 /* ---- stats readout ---- */
@@ -594,6 +597,8 @@ a.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on
 /* Five tabs do not fit a phone: the row scrolls sideways on its own, never the page. */
 .tabs{display:flex;gap:0;margin:8px 0 16px;border-bottom:1px solid var(--outline-variant,var(--outline));overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .tabs a{flex:none}
+/* The last tab fades while more wait to the right, so a phone shows that History is there (design review, 2026-10-30); admin_fleet.js sets .more. */
+.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}
 .tabs a{flex:0 0 auto;padding:14px 16px 12px;color:var(--subtext);font-size:14px;line-height:20px;font-weight:500;text-decoration:none;border-bottom:3px solid transparent}
 .tabs a[aria-current=page]{color:var(--accent);border-bottom-color:var(--accent)}
 .tabs a:hover{background:color-mix(in srgb,var(--text) 8%,transparent)}
@@ -690,46 +695,13 @@ dialog.sheet:target{display:block;position:static;margin:16px auto;width:auto;ma
 .ld .nav>.chips{margin:4px 4px 12px}
 .camera-picture{margin-top:12px}.camera-picture img{display:block;max-width:100%;max-height:240px;width:auto;border-radius:8px;background:var(--surface-alt)}.camera-picture .shotbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
 details.brands{margin:4px 0 12px}details.brands summary{cursor:pointer;color:var(--accent);min-height:48px;display:flex;align-items:center}details.brands dt{font-weight:500;margin-top:8px}details.brands dd{margin:0;color:var(--subtext);font-size:13px;overflow-wrap:anywhere}
-/* Clock options: the preview in the panel's shape, the swatches, the screens' rows. */
-.clock-preview{width:100%;max-height:70vh;border-radius:12px;overflow:hidden;background:#000}
-.clock-preview iframe{width:100%;height:100%;border:0;display:block}
-.swatches{display:flex;gap:12px;margin:8px 0 0}
-.swatch{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);padding:0;cursor:pointer}
-.swatch.on{outline:3px solid var(--accent);outline-offset:2px}
-label.range{display:flex;align-items:center;gap:12px;margin-top:16px}
-label.range input{flex:1}
-ul.clock-screens li{display:flex;align-items:center;gap:4px;min-height:56px}
+/* Segmented radios: one choice of a few, as Material 3's segmented button. */
 .segradios{display:flex;border:1px solid var(--border);border-radius:20px;overflow:hidden;margin:8px 0 4px}
 .segradios label{flex:1;position:relative;min-height:40px;display:flex;align-items:center;justify-content:center;padding:0 8px;cursor:pointer;font-size:14px;font-weight:500}
 .segradios label+label{border-left:1px solid var(--border)}
 .segradios input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .segradios label:has(input:checked){background:var(--secondary-container);color:var(--on-secondary-container)}
 .segradios label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
-/* Clock options laid out as page editors are: the options at the left, the preview kept in view
-   at the right; on a narrow screen the preview pinned on top and the groups under it. */
-main:has(.clock-editor){max-width:1600px}
-.clock-editor{display:grid;grid-template-columns:380px minmax(0,1fr);gap:24px;align-items:start}
-.clock-editor .clock-options{grid-column:1;grid-row:1;display:flex;flex-direction:column;max-height:calc(100vh - 96px);position:sticky;top:8px}
-.clock-editor .clock-stage{grid-column:2;grid-row:1;position:sticky;top:8px}
-.clock-editor .clock-preview{width:min(100%,calc((100vh - 180px) * var(--ar,1.6)));max-height:none}
-.clock-groups{overflow:auto;flex:1;border:1px solid var(--border);border-radius:16px;background:var(--card)}
-details.clock-group+details.clock-group{border-top:1px solid var(--border)}
-details.clock-group>summary{display:flex;align-items:center;gap:8px;min-height:64px;padding:8px 16px;cursor:pointer;list-style:none}
-details.clock-group>summary::-webkit-details-marker{display:none}
-details.clock-group>summary svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
-details.clock-group[open]>summary svg{transform:rotate(180deg)}
-details.clock-group>summary .text{flex:1;display:flex;flex-direction:column}
-details.clock-group>summary .s{color:var(--subtext);font-size:14px}
-.clock-body{padding:0 16px 16px}
-/* The clock's segments as wide as their words, so "First tile" stays on one line at 390 px. */
-.clock-body .segradios label{flex:1 1 auto;white-space:nowrap}
-.clock-save{display:flex;align-items:center;gap:16px;padding:12px 0 0}
-.clock-screens li button.text{flex:1;text-align:left;justify-content:flex-start}
-@media (max-width:839px){.clock-editor{grid-template-columns:minmax(0,1fr);gap:8px}
-.clock-editor .clock-stage{grid-column:1;grid-row:1;top:0;z-index:2;background:var(--base);padding-bottom:4px}
-.clock-editor .clock-options{grid-column:1;grid-row:2;position:static;max-height:none}
-.clock-editor .clock-preview{width:100%;height:22vh;aspect-ratio:auto}
-.clock-save{position:sticky;bottom:0;background:var(--base);padding:12px 0}}
 /* A picture's page in the Gallery: the picture fitted into its card. */
 img.large{display:block;max-width:100%;height:auto;max-height:70vh;margin:0 auto;border-radius:12px}
 .selbar{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;margin-top:12px;background:var(--card-high,var(--card));border-radius:16px}

@@ -215,7 +215,7 @@
     return (rows ? '<ul class="list seg">' + rows + '</ul>' : '') +
       '<div class="actions' + (rows ? '' : ' top0') + '"><a class="btn text" href="#" data-go="automations">More automation settings' + glyph('next') + '</a></div>';
   }
-  function integrationsBody() { return '<div class="empty"><p class="h">No integrations yet</p><p class="s">The weather, your monitors, a calendar, a value from a web address or the Bitcoin clock, for the automations and MQTT.</p></div>' + '<div class="actions"><a class="btn text demo-dimbtn" href="#" aria-disabled="true">More integration settings' + glyph('next') + '</a></div>'; }
+  function integrationsBody() { return '<div class="empty"><p class="h">No integrations yet</p><p class="s">The weather, your monitors, a calendar, or a value from a web address, for the automations and MQTT.</p></div>' + '<div class="actions"><a class="btn text demo-dimbtn" href="#" aria-disabled="true">More integration settings' + glyph('next') + '</a></div>'; }
   function mqttBody() {
     return off(field('m-host', 'Broker host', '', ' readonly') + field('m-port', 'Broker port', '1883', ' readonly') + field('m-user', 'Username', '', ' readonly') +
       field('m-pass', 'Password', '', ' type="password" readonly', 'Blank keeps the current one.') + '<div class="switches">' + switchRow('m-tls', 'Encrypted (TLS)', false) + '</div>' +
